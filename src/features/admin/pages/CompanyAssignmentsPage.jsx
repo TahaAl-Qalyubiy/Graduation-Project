@@ -1,8 +1,18 @@
-﻿const CompanyAssignmentsPage = () => {
-  return (
-    <div className="min-h-screen bg-(--bg) text-(--text) p-6">
-      <h1 className="text-2xl font-bold">CompanyAssignmentsPage</h1>
-    </div>
-  );
-};
-export default CompanyAssignmentsPage;
+﻿import PageHeader from "../components/PageHeader";
+import AssignmentsTable from "../components/AssignmentsTable";
+import Pagination from "../components/Pagination";
+import { assignments, pageDescription } from "../data/placeholderData";
+
+export default function CompanyAssignmentsPage() {
+	return (
+		<>
+			<PageHeader
+				title="Company assignments dashboard"
+				description={pageDescription}
+			/>
+
+			<AssignmentsTable assignments={assignments} />
+			<Pagination currentPage={1} />
+		</>
+	);
+}
