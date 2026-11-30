@@ -8,7 +8,7 @@ export default function CTASection() {
 			aria-labelledby="cta-heading"
 			className="bg-(--bg) px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24"
 		>
-			<div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-(--primary) px-6 py-14 text-center sm:px-12 sm:py-16">
+			<div className="relative mx-auto max-w-360 overflow-hidden rounded-3xl bg-(--primary) px-6 py-14 text-center sm:px-12 sm:py-16">
 				{/* Decorative circles */}
 				<div
 					aria-hidden="true"

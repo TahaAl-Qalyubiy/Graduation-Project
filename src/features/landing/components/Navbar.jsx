@@ -57,7 +57,7 @@ export default function Navbar() {
 		<header className="sticky top-0 z-50 border-b border-(--border) bg-(--bg)/85 backdrop-blur-md">
 			<nav
 				aria-label="Main navigation"
-				className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+				className="mx-auto flex h-16 max-w-460 items-center justify-between px-4 sm:px-6 lg:px-8"
 			>
 				{/* Logo */}
 				<a

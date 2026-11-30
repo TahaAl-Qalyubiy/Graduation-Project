@@ -1,36 +1,32 @@
 import { createBrowserRouter } from "react-router-dom";
 
-import LandingPage from "../features/landing/LandingPage";
-
-// Layouts
-import AppLayout from "../components/layout/AppLayout";
-
-// Auth
-import ProtectedRoute from "../features/auth/components/ProtectedRoute";
+// Public pages
+import LandingPage from "../features/landing/pages/LandingPage";
 import LoginPage from "../features/auth/pages/LoginPage";
 import RegisterPage from "../features/auth/pages/RegisterPage";
+import ForgotPasswordPage from "../features/auth/pages/ForgotPasswordPage";
 
-// Dashboard
+// Layout & Guards
+import AppLayout from "../components/layout/AppLayout";
+import ProtectedRoute from "../features/auth/components/ProtectedRoute";
+
+// Shared pages
 import DashboardPage from "../features/dashboard/pages/DashboardPage";
-
-// Scenarios
 import ScenariosPage from "../features/scenarios/pages/ScenariosPage";
-
-// Assignments
 import AssignmentsPage from "../features/assignments/pages/AssignmentsPage";
+import ProfilePage from "../features/profile/pages/ProfilePage";
 
-// Knowledge
+// Trainee pages
+import LiveSessionPage from "../features/persona-call/pages/LiveSessionPage";
 import KnowledgePage from "../features/knowledge/pages/KnowledgePage";
+import HistoryPage from "../features/history/pages/HistoryPage";
 
-// Supervisor
-import SupervisorPage from "../features/dashboard/pages/SupervisorPage";
+// Admin pages
+import UsersPage from "../features/admin/pages/UsersPage";
 
-// Admin
-import AdminPage from "../features/admin/pages/AdminPage";
-
-// Common
-import UnauthorizedPage from "../components/common/UnauthorizedPage";
-import NotFoundPage from "../components/common/NotFoundPage";
+// Error pages
+import UnauthorizedPage from "../pages/UnauthorizedPage";
+import NotFoundPage from "../pages/NotFoundPage";
 
 const router = createBrowserRouter([
 	// Public Routes
@@ -46,10 +42,30 @@ const router = createBrowserRouter([
 		path: "/register",
 		element: <RegisterPage />,
 	},
+	{
+		path: "/forgot-password",
+		element: <ForgotPasswordPage />,
+	},
 
-	// Authenticated Routes
+	// Authenticated Routes - All Roles
 	{
 		element: <ProtectedRoute />,
+		children: [
+			{
+				element: <AppLayout />,
+				children: [
+					{
+						path: "/profile",
+						element: <ProfilePage />,
+					},
+				],
+			},
+		],
+	},
+
+	// Supervisor + Admin
+	{
+		element: <ProtectedRoute allowedRoles={["supervisor", "admin"]} />,
 		children: [
 			{
 				element: <AppLayout />,
@@ -66,6 +82,50 @@ const router = createBrowserRouter([
 						path: "/assignments",
 						element: <AssignmentsPage />,
 					},
+				],
+			},
+		],
+	},
+
+	// Supervisor Only
+	{
+		element: <ProtectedRoute allowedRoles={["supervisor"]} />,
+		children: [
+			{
+				element: <AppLayout />,
+				children: [
+					{
+						path: "/scenarios/new",
+						element: <ScenariosPage />,
+					},
+					{
+						path: "/scenarios/:scenarioId/edit",
+						element: <ScenariosPage />,
+					},
+				],
+			},
+		],
+	},
+
+	// Trainee Only
+	{
+		element: <ProtectedRoute allowedRoles={["trainee"]} />,
+		children: [
+			{
+				element: <AppLayout />,
+				children: [
+					{
+						path: "/assignments",
+						element: <AssignmentsPage />,
+					},
+					{
+						path: "/assignments/:assignmentId/session",
+						element: <LiveSessionPage />,
+					},
+					{
+						path: "/history",
+						element: <HistoryPage />,
+					},
 					{
 						path: "/knowledge",
 						element: <KnowledgePage />,
@@ -75,34 +135,16 @@ const router = createBrowserRouter([
 		],
 	},
 
-	// Supervisor Routes
-	// Supervisor + Admin
-	{
-		element: <ProtectedRoute allowedRoles={["Supervisor", "Admin"]} />,
-		children: [
-			{
-				element: <AppLayout />,
-				children: [
-					{
-						path: "/supervisor",
-						element: <SupervisorPage />,
-					},
-				],
-			},
-		],
-	},
-
-	// Admin Routes
 	// Admin Only
 	{
-		element: <ProtectedRoute allowedRoles={["Admin"]} />,
+		element: <ProtectedRoute allowedRoles={["admin"]} />,
 		children: [
 			{
 				element: <AppLayout />,
 				children: [
 					{
-						path: "/admin",
-						element: <AdminPage />,
+						path: "/users",
+						element: <UsersPage />,
 					},
 				],
 			},

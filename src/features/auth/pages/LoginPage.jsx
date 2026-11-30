@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import CircularProgress from "@mui/material/CircularProgress";
 
 import AuthLayout from "../components/AuthLayout";
 import AuthCard from "../components/AuthCard";
@@ -14,6 +15,9 @@ import { AUTH_ROUTES } from "../authData";
 import { signinSchema } from "../schemas/authSchemas";
 
 import { useSignin } from "../hooks/useSignin";
+import { getApiErrorMessage } from "../../../utils/apiError";
+
+import { useNavigate, useLocation } from "react-router-dom";
 
 export default function LoginPage() {
 	const {
@@ -27,13 +31,35 @@ export default function LoginPage() {
 			password: "",
 		},
 	});
+
+	const navigate = useNavigate();
+	const location = useLocation();
+
+	const from = location.state?.from?.pathname || "/dashboard";
+
 	const signinMutation = useSignin();
+
 	const onSubmit = async (data) => {
 		const { email, password } = data;
 
 		try {
-			await signinMutation.mutateAsync({ email, password });
-		} catch {}
+			const result = await signinMutation.mutateAsync({
+				email,
+				password,
+			});
+
+			const role = result.data.user.role.toLowerCase();
+
+			if (role === "admin") {
+				navigate("/admin", { replace: true });
+			} else if (role === "supervisor") {
+				navigate("/supervisor", { replace: true });
+			} else {
+				navigate(from, { replace: true });
+			}
+		} catch (error) {
+			// Error is handled by the mutation state
+		}
 	};
 
 	return (
@@ -122,7 +148,18 @@ export default function LoginPage() {
 						disabled={signinMutation.isPending}
 						className="h-12 w-full rounded-xl bg-(--primary) text-base font-semibold text-white shadow-md transition hover:bg-(--primary-hover) disabled:cursor-not-allowed disabled:opacity-60"
 					>
-						{signinMutation.isPending ? "Submitting..." : "Sign In"}
+						{signinMutation.isPending ? (
+							<>
+								<CircularProgress
+									size={18}
+									thickness={5}
+									sx={{ color: "white" }}
+								/>
+								<span className="pl-3">Creating Account...</span>
+							</>
+						) : (
+							"Login"
+						)}
 					</button>
 				</form>
 			</AuthCard>

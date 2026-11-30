@@ -8,7 +8,7 @@ export default function FeaturesSection() {
 			aria-labelledby="features-heading"
 			className="scroll-mt-16 border-y border-(--border) bg-(--surface) py-16 sm:py-20 lg:py-24"
 		>
-			<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+			<div className="mx-auto max-w-460 px-4 sm:px-6 lg:px-8">
 				<div className="mx-auto max-w-2xl text-center">
 					<p className="text-sm font-semibold uppercase tracking-wider text-(--secondary)">
 						Features

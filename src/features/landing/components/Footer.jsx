@@ -30,7 +30,7 @@ export default function Footer() {
 			id="about"
 			className="scroll-mt-16 border-t border-(--border) bg-(--surface)"
 		>
-			<div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+			<div className="mx-auto max-w-460 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
 				<div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
 					<div className="sm:col-span-2 lg:col-span-1">
 						<a

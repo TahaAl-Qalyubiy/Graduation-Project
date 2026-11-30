@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import BusinessCenterOutlinedIcon from "@mui/icons-material/BusinessCenterOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import CircularProgress from "@mui/material/CircularProgress";
 
 import AuthLayout from "../components/AuthLayout";
 import AuthCard from "../components/AuthCard";
@@ -162,9 +163,18 @@ export default function RegisterPage() {
 						disabled={signupMutation.isPending}
 						className="h-12 w-full rounded-xl bg-(--primary) text-base font-semibold text-white shadow-md transition hover:bg-(--primary-hover) focus:outline-none focus-visible:ring-4 focus-visible:ring-(--primary)/30 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
 					>
-						{signupMutation.isPending
-							? "Creating Account..."
-							: "Create Account"}
+						{signupMutation.isPending ? (
+							<>
+								<CircularProgress
+									size={18}
+									thickness={5}
+									sx={{ color: "white" }}
+								/>
+								<span className="pl-3">Creating Account...</span>
+							</>
+						) : (
+							"Create Account"
+						)}
 					</button>
 				</form>
 			</AuthCard>
