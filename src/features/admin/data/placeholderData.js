@@ -1,8 +1,3 @@
-/*
- * Static placeholder data used only for UI development.
- * Replace with real API data during integration.
- */
-
 // Current Admin
 export const currentAdmin = {
 	name: "Name Surname",

@@ -8,10 +8,14 @@ import ConfirmationDialog from "../components/ConfirmationDialog";
 
 import { users, pageDescription } from "../data/placeholderData";
 
+import { useUsers } from "../hooks/useUsers";
+
 export default function UsersPage() {
 	const [dialog, setDialog] = useState(null);
 	const [selectedUser, setSelectedUser] = useState(null);
 	const [selectedAction, setSelectedAction] = useState("");
+
+	const queryUsers = useUsers();
 
 	const close = () => {
 		setDialog(null);

@@ -1,10 +1,15 @@
 import axios from "axios";
+
 import {
 	getAccessToken,
 	clearAccessToken,
 	setAccessToken,
 } from "./tokenManager";
+
+import { triggerLocalLogout } from "./authEvents";
+
 import { refresh } from "../features/auth/api/refreshApi";
+
 const apiClient = axios.create({
 	baseURL: import.meta.env.VITE_API_BASE_URL,
 	withCredentials: true,
@@ -56,10 +61,22 @@ apiClient.interceptors.response.use(
 	async (error) => {
 		const originalRequest = error.config;
 
+		if (error.response?.status === 401 && originalRequest?.skipRefresh) {
+			const handled = triggerLocalLogout();
+
+			if (!handled) {
+				clearAccessToken();
+				window.location.replace("/login");
+			}
+
+			return Promise.reject(error);
+		}
+
 		if (
 			error.response?.status === 401 &&
 			originalRequest &&
 			!originalRequest._retry &&
+			!originalRequest.skipRefresh &&
 			!originalRequest.url?.includes("/auth/")
 		) {
 			originalRequest._retry = true;
@@ -68,13 +85,17 @@ apiClient.interceptors.response.use(
 				const newAccessToken = await handleRefresh();
 
 				originalRequest.headers = originalRequest.headers || {};
+
 				originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
 
 				return apiClient(originalRequest);
 			} catch (refreshError) {
-				clearAccessToken();
+				const handled = triggerLocalLogout();
 
-				window.location.href = "/login";
+				if (!handled) {
+					clearAccessToken();
+					window.location.replace("/login");
+				}
 
 				return Promise.reject(refreshError);
 			}

@@ -14,38 +14,21 @@ import AvatarPlaceholder from "../../features/admin/components/AvatarPlaceholder
 import { currentAdmin } from "../../features/admin/data/placeholderData";
 
 export const adminNavItems = [
+	{ label: "Home", to: "/admin", icon: HomeIcon, end: true },
 	{
-		label: "Home",
-		to: "/admin",
-		icon: HomeIcon,
-		end: true,
-	},
-	{
-		label: "SOP Documents Library",
+		label: "SOP Documents library",
 		to: "/admin/sop-documents",
 		icon: DocumentIcon,
 	},
+	{ label: "Scenarios", to: "/admin/scenarios", icon: DocumentIcon },
 	{
-		label: "Company Assignments Dashboard",
+		label: "Company assignments dashboard",
 		to: "/admin/assignments",
 		icon: PieChartIcon,
 	},
-	{
-		label: "Users",
-		to: "/admin/users",
-		icon: UsersIcon,
-	},
+	{ label: "Users", to: "/admin/users", icon: UsersIcon },
 ];
 
-/**
- * Admin Sidebar
- *
- * Desktop:
- * - Fixed sidebar on the left.
- *
- * Mobile:
- * - Slide-in drawer controlled by open / onClose.
- */
 export default function AdminSidebar({ open = false, onClose }) {
 	return (
 		<>
@@ -54,7 +37,7 @@ export default function AdminSidebar({ open = false, onClose }) {
 				type="button"
 				aria-label="Close sidebar"
 				onClick={onClose}
-				className={`fixed inset-0 z-30 bg-black/40 transition-opacity lg:hidden ${
+				className={`fixed inset-0 z-30 bg-(--bg)/40 transition-opacity lg:hidden ${
 					open ? "opacity-100" : "pointer-events-none opacity-0"
 				}`}
 			/>
