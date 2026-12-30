@@ -1,13 +1,4 @@
-/**
- * Pill badge for account / assignment statuses.
- * Muted statuses use a dashed border without introducing new colors.
- */
-
-const MUTED = ["disabled", "in progress"];
-
 export default function StatusBadge({ status, size = "md" }) {
-	const muted = MUTED.includes(String(status).toLowerCase());
-
 	const sizing =
 		size === "sm"
 			? "px-2 py-0.5 text-xs"
@@ -21,13 +12,13 @@ export default function StatusBadge({ status, size = "md" }) {
         bg-(--surface-2) text-(--text)
         ${sizing}
         ${
-					muted
+					!status
 						? "border border-dashed border-(--border) text-(--text2)"
 						: "border border-transparent"
 				}
       `}
 		>
-			{status}
+			{status ? "Active" : "Inactive"}
 		</span>
 	);
 }

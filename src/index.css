@@ -16,6 +16,9 @@
 	--text: #202929;
 	--text2: #5a6b68;
 
+	--table-header: #edf1ee;
+	--table-row-hover: #f1f5f2;
+
 	--border: #d5e0d9;
 	--shadow: 0 8px 30px rgba(42, 61, 61, 0.08);
 }
@@ -35,6 +38,9 @@
 
 	--text: #f2f5f5;
 	--text2: #a0b1b1;
+
+	--table-header: #202e2e;
+	--table-row-hover: #304343;
 
 	--border: #405656;
 	--shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
