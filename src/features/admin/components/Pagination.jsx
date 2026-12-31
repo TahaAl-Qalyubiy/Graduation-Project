@@ -25,9 +25,20 @@ export default function Pagination({
 	pages = [1, 2, 3, 4],
 	currentPage = 1,
 	onPageChange,
+	mode = "numbered",
+	hasNextPage = false,
+	disabled = false,
 }) {
-	const totalPages = pages.length;
-	const visiblePages = getVisiblePages(currentPage, totalPages);
+	const isOffsetMode = mode === "offset";
+	const totalPages = Array.isArray(pages) ? pages.length : 0;
+	const visiblePages = isOffsetMode
+		? []
+		: getVisiblePages(currentPage, totalPages);
+
+	const isPrevDisabled = disabled || currentPage <= 1;
+	const isNextDisabled = isOffsetMode
+		? disabled || !hasNextPage
+		: disabled || currentPage >= totalPages;
 
 	const navBtn =
 		"inline-flex items-center gap-2 rounded-xl border border-(--border) bg-(--surface) px-3 py-2 text-sm text-(--text) transition-colors hover:bg-(--surface-2) disabled:cursor-not-allowed disabled:opacity-40";
@@ -39,7 +50,7 @@ export default function Pagination({
 		>
 			<button
 				type="button"
-				disabled={currentPage <= 1}
+				disabled={isPrevDisabled}
 				onClick={() => onPageChange(currentPage - 1)}
 				className={navBtn}
 			>
@@ -47,35 +58,41 @@ export default function Pagination({
 				<span className="hidden sm:inline">Prev</span>
 			</button>
 
-			<ul className="flex items-center gap-1">
-				{visiblePages.map((page, index) => (
-					<li key={`${page}-${index}`}>
-						{page === "..." ? (
-							<span className="flex h-9 min-w-9 items-center justify-center text-sm text-(--text2)">
-								...
-							</span>
-						) : (
-							<button
-								type="button"
-								disabled={page === currentPage}
-								onClick={() => onPageChange(page)}
-								aria-current={page === currentPage ? "page" : undefined}
-								className={`h-9 min-w-9 rounded-lg px-2 text-sm transition-colors ${
-									page === currentPage
-										? "border border-(--primary) bg-(--primary) text-white"
-										: "text-(--text) hover:bg-(--surface-2)"
-								}`}
-							>
-								{page}
-							</button>
-						)}
-					</li>
-				))}
-			</ul>
+			{isOffsetMode ? (
+				<span className="text-xs font-medium text-(--text2)">
+					Page {currentPage}
+				</span>
+			) : (
+				<ul className="flex items-center gap-1">
+					{visiblePages.map((page, index) => (
+						<li key={`${page}-${index}`}>
+							{page === "..." ? (
+								<span className="flex h-9 min-w-9 items-center justify-center text-sm text-(--text2)">
+									...
+								</span>
+							) : (
+								<button
+									type="button"
+									disabled={disabled || page === currentPage}
+									onClick={() => onPageChange(page)}
+									aria-current={page === currentPage ? "page" : undefined}
+									className={`h-9 min-w-9 rounded-lg px-2 text-sm transition-colors ${
+										page === currentPage
+											? "border border-(--btn-primary-bg) bg-(--btn-primary-bg) text-(--btn-primary-text)"
+											: "text-(--text) hover:bg-(--surface-2)"
+									}`}
+								>
+									{page}
+								</button>
+							)}
+						</li>
+					))}
+				</ul>
+			)}
 
 			<button
 				type="button"
-				disabled={currentPage >= totalPages}
+				disabled={isNextDisabled}
 				onClick={() => onPageChange(currentPage + 1)}
 				className={navBtn}
 			>

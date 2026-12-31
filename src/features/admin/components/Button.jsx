@@ -1,14 +1,17 @@
 const variants = {
 	primary:
-		"rounded-md bg-(--primary) px-5 py-2.5 text-white hover:bg-(--primary-hover)",
+		"rounded-lg bg-(--btn-primary-bg) px-5 py-2.5 font-medium text-(--btn-primary-text) hover:bg-(--btn-primary-hover)",
 
 	pill: "rounded-full bg-(--surface-2) px-6 py-2 font-semibold text-(--text) hover:brightness-95",
+
+	pillPrimary:
+		"rounded-full bg-(--btn-primary-bg) px-6 py-2 font-semibold text-(--btn-primary-text) hover:bg-(--btn-primary-hover)",
 
 	pillLight:
 		"rounded-full border border-(--border) bg-(--surface) px-6 py-2 font-semibold text-(--text) hover:bg-(--surface-2)",
 
 	outline:
-		"border border-(--border) bg-(--surface) px-4 py-2 text-(--text) hover:bg-(--surface-2)",
+		"rounded-lg border border-(--border) bg-(--surface) px-4 py-2 font-medium text-(--text) hover:bg-(--surface-2)",
 };
 
 export default function Button({

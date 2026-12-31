@@ -132,7 +132,7 @@ export const sopDocuments = Array.from({ length: 6 }, (_, index) => ({
 }));
 
 // SOP Status Options
-export const sopStatusOptions = ["Draft", "Published", "Archived"];
+export const sopStatusOptions = ["Draft", "Approved", "Retired"];
 
 // Shared Page Description
 export const pageDescription =

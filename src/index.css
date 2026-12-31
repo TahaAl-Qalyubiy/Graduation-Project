@@ -12,6 +12,21 @@
 	--primary: #2a3d3d;
 	--primary-hover: #3e5a5a;
 	--secondary: #3e5a5a;
+	--btn-primary-bg: #2a3d3d;
+	--btn-primary-hover: #3e5a5a;
+	--btn-primary-text: #ffffff;
+
+	--status-draft-bg: #fef3c7;
+	--status-draft-text: #92400e;
+	--status-draft-border: #fde68a;
+
+	--status-approved-bg: #e6f4ec;
+	--status-approved-text: #166534;
+	--status-approved-border: #bbf7d0;
+
+	--status-retired-bg: #eef2f0;
+	--status-retired-text: #52605d;
+	--status-retired-border: #d5e0d9;
 
 	--text: #202929;
 	--text2: #5a6b68;
@@ -35,6 +50,21 @@
 	--primary: #a0b1b1;
 	--primary-hover: #c2d4d4;
 	--secondary: #3e5a5a;
+	--btn-primary-bg: #3e5a5a;
+	--btn-primary-hover: #4e6f6f;
+	--btn-primary-text: #f2f5f5;
+
+	--status-draft-bg: rgba(245, 158, 11, 0.14);
+	--status-draft-text: #fcd34d;
+	--status-draft-border: rgba(251, 191, 36, 0.3);
+
+	--status-approved-bg: rgba(34, 197, 94, 0.14);
+	--status-approved-text: #86efac;
+	--status-approved-border: rgba(74, 222, 128, 0.3);
+
+	--status-retired-bg: rgba(160, 177, 177, 0.14);
+	--status-retired-text: #b8c7c7;
+	--status-retired-border: rgba(160, 177, 177, 0.28);
 
 	--text: #f2f5f5;
 	--text2: #a0b1b1;

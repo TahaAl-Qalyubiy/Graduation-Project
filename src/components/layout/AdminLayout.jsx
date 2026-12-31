@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 
 import AdminSidebar from "./AdminSidebar";
@@ -23,9 +23,15 @@ export default function AdminLayout({ children }) {
 	const currentPage =
 		location.pathname.split("/").filter(Boolean).pop() || "Home";
 
-	const breadcrumbLabel = currentPage
-		.replace(/-/g, " ")
-		.replace(/\b\w/g, (char) => char.toUpperCase());
+	const breadcrumbMap = {
+		"sop-documents": "SOP Documents library",
+	};
+
+	const breadcrumbLabel =
+		breadcrumbMap[currentPage] ??
+		currentPage
+			.replace(/-/g, " ")
+			.replace(/\b\w/g, (char) => char.toUpperCase());
 
 	return (
 		<div className="flex min-h-screen bg-(--bg) text-(--text)">

@@ -50,6 +50,17 @@ apiClient.interceptors.request.use(
 			config.headers.Authorization = `Bearer ${accessToken}`;
 		}
 
+		// Allow Axios/browser to generate the multipart boundary for FormData uploads
+		// instead of inheriting the default application/json Content-Type.
+		if (config.data instanceof FormData) {
+			if (typeof config.headers?.setContentType === "function") {
+				config.headers.setContentType(null);
+			} else if (config.headers) {
+				delete config.headers["Content-Type"];
+				delete config.headers["content-type"];
+			}
+		}
+
 		return config;
 	},
 	(error) => Promise.reject(error),
