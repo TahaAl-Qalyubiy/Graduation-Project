@@ -28,6 +28,22 @@
 	--status-retired-text: #52605d;
 	--status-retired-border: #d5e0d9;
 
+	--assignment-completed-bg: #e6f4ec;
+	--assignment-completed-text: #166534;
+	--assignment-completed-border: #bbf7d0;
+
+	--assignment-in-progress-bg: #e8eeea;
+	--assignment-in-progress-text: #2a3d3d;
+	--assignment-in-progress-border: #c5d6cc;
+
+	--assignment-not-started-bg: #fef3c7;
+	--assignment-not-started-text: #92400e;
+	--assignment-not-started-border: #fde68a;
+
+	--assignment-cancelled-bg: #fee2e2;
+	--assignment-cancelled-text: #991b1b;
+	--assignment-cancelled-border: #fecaca;
+
 	--text: #202929;
 	--text2: #5a6b68;
 
@@ -65,6 +81,22 @@
 	--status-retired-bg: rgba(160, 177, 177, 0.14);
 	--status-retired-text: #b8c7c7;
 	--status-retired-border: rgba(160, 177, 177, 0.28);
+
+	--assignment-completed-bg: rgba(34, 197, 94, 0.16);
+	--assignment-completed-text: #86efac;
+	--assignment-completed-border: rgba(74, 222, 128, 0.3);
+
+	--assignment-in-progress-bg: rgba(160, 177, 177, 0.16);
+	--assignment-in-progress-text: #d7e3e3;
+	--assignment-in-progress-border: rgba(160, 177, 177, 0.28);
+
+	--assignment-not-started-bg: rgba(245, 158, 11, 0.15);
+	--assignment-not-started-text: #fcd34d;
+	--assignment-not-started-border: rgba(251, 191, 36, 0.3);
+
+	--assignment-cancelled-bg: rgba(239, 68, 68, 0.16);
+	--assignment-cancelled-text: #fca5a5;
+	--assignment-cancelled-border: rgba(248, 113, 113, 0.3);
 
 	--text: #f2f5f5;
 	--text2: #a0b1b1;

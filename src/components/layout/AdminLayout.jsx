@@ -25,6 +25,7 @@ export default function AdminLayout({ children }) {
 
 	const breadcrumbMap = {
 		"sop-documents": "SOP Documents library",
+		assignments: "Company assignments dashboard",
 	};
 
 	const breadcrumbLabel =
