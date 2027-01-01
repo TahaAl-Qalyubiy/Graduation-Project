@@ -24,6 +24,7 @@ export default function AdminLayout({ children }) {
 		location.pathname.split("/").filter(Boolean).pop() || "Home";
 
 	const breadcrumbMap = {
+		admin: "Home",
 		"sop-documents": "SOP Documents library",
 		assignments: "Company assignments dashboard",
 	};

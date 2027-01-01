@@ -127,10 +127,7 @@ const router = createBrowserRouter([
 								path: "users",
 								element: <UsersPage />,
 							},
-							{
-								path: "scenarios",
-								element: <ScenariosPage />,
-							},
+
 							{
 								path: "assignments",
 								element: <CompanyAssignmentsPage />,

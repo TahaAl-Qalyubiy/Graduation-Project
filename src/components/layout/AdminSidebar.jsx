@@ -20,7 +20,6 @@ export const adminNavItems = [
 		to: "/admin/sop-documents",
 		icon: DocumentIcon,
 	},
-	{ label: "Scenarios", to: "/admin/scenarios", icon: DocumentIcon },
 	{
 		label: "Company assignments dashboard",
 		to: "/admin/assignments",
