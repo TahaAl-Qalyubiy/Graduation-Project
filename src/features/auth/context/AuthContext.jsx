@@ -22,6 +22,7 @@ export const AuthProvider = ({ children }) => {
 			setUser(null);
 			setIsLoading(false);
 
+			queryClient.cancelQueries();
 			queryClient.clear();
 
 			window.location.replace("/login");

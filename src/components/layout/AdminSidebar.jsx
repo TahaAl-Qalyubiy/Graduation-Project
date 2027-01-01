@@ -1,19 +1,18 @@
-﻿import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
+import BrandLogo from "../common/BrandLogo";
+import UserMenu from "../common/UserMenu";
 import {
-	SearchIcon,
 	HomeIcon,
 	DocumentIcon,
 	PieChartIcon,
 	UsersIcon,
-	MoreIcon,
 	CloseIcon,
+	ChevronLeftIcon,
+	ChevronRightIcon,
 } from "../../features/admin/components/icons";
 
-import AvatarPlaceholder from "../../features/admin/components/AvatarPlaceholder";
-import { currentAdmin } from "../../features/admin/data/placeholderData";
-
-export const adminNavItems = [
+const adminNavItems = [
 	{ label: "Home", to: "/admin", icon: HomeIcon, end: true },
 	{
 		label: "SOP Documents library",
@@ -28,7 +27,12 @@ export const adminNavItems = [
 	{ label: "Users", to: "/admin/users", icon: UsersIcon },
 ];
 
-export default function AdminSidebar({ open = false, onClose }) {
+export default function AdminSidebar({
+	open = false,
+	collapsed = false,
+	onClose,
+	onToggleCollapse,
+}) {
 	return (
 		<>
 			{/* Mobile Backdrop */}
@@ -36,51 +40,64 @@ export default function AdminSidebar({ open = false, onClose }) {
 				type="button"
 				aria-label="Close sidebar"
 				onClick={onClose}
-				className={`fixed inset-0 z-30 bg-(--bg)/40 transition-opacity lg:hidden ${
+				className={`fixed inset-0 z-30 bg-black/40 transition-opacity lg:hidden ${
 					open ? "opacity-100" : "pointer-events-none opacity-0"
 				}`}
 			/>
 
 			{/* Sidebar */}
 			<aside
-				className={`fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col border-r border-(--border) bg-(--surface) text-(--text) transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+				className={`fixed inset-y-0 left-0 z-40 flex shrink-0 flex-col border-r border-(--border) bg-(--surface) text-(--text) transition-all duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
 					open ? "translate-x-0" : "-translate-x-full"
-				}`}
+				} ${collapsed ? "w-64 lg:w-20" : "w-64"}`}
 			>
-				{/* Logo */}
-				<div className="flex items-center justify-between px-5 pt-6 pb-5">
-					<span className="text-2xl font-semibold italic tracking-tight text-(--text)">
-						Logo
-					</span>
+				{/* Brand Header */}
+				<div
+					className={`flex items-center border-b border-(--border)/60 px-4 py-5 ${
+						collapsed ? "justify-between lg:flex-col lg:gap-3 lg:px-3" : "justify-between gap-2"
+					}`}
+				>
+					<BrandLogo
+						to="/admin"
+						size="md"
+						collapsed={collapsed}
+						roleBadge="ADMIN"
+						subtitle="Training Workspace"
+						onClick={onClose}
+					/>
 
+					{/* Mobile close button */}
 					<button
 						type="button"
 						onClick={onClose}
 						aria-label="Close sidebar"
-						className="rounded p-1 text-(--text2) transition-colors hover:bg-(--surface-2) lg:hidden"
+						className="rounded-lg p-1.5 text-(--text2) transition-colors hover:bg-(--surface-2) hover:text-(--text) lg:hidden"
 					>
 						<CloseIcon size={18} />
 					</button>
-				</div>
 
-				{/* Search */}
-				<div className="px-5">
-					<label className="flex items-center gap-2 border border-(--border) bg-(--bg) px-3 py-2">
-						<SearchIcon size={16} className="shrink-0 text-(--text2)" />
-
-						<input
-							type="text"
-							placeholder="Search"
-							aria-label="Search navigation"
-							className="w-full min-w-0 bg-transparent text-sm text-(--text) outline-none placeholder:text-(--text2)"
-						/>
-					</label>
+					{/* Desktop collapse toggle */}
+					{onToggleCollapse && (
+						<button
+							type="button"
+							onClick={onToggleCollapse}
+							aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+							title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+							className="hidden h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-(--border) bg-(--bg) text-(--text2) transition-colors hover:bg-(--surface-2) hover:text-(--text) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary) lg:inline-flex"
+						>
+							{collapsed ? (
+								<ChevronRightIcon size={15} />
+							) : (
+								<ChevronLeftIcon size={15} />
+							)}
+						</button>
+					)}
 				</div>
 
 				{/* Navigation */}
 				<nav
 					aria-label="Admin navigation"
-					className="mt-5 flex-1 space-y-1 overflow-y-auto px-3"
+					className="mt-4 flex-1 space-y-1 overflow-y-auto px-3"
 				>
 					{adminNavItems.map(({ label, to, icon: Icon, end }) => (
 						<NavLink
@@ -88,42 +105,35 @@ export default function AdminSidebar({ open = false, onClose }) {
 							to={to}
 							end={end}
 							onClick={onClose}
+							title={collapsed ? label : undefined}
 							className={({ isActive }) =>
-								`flex items-start gap-3 rounded px-3 py-2 text-sm font-medium transition-colors ${
+								`flex items-center rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary) ${
+									collapsed ? "lg:justify-center lg:px-2" : "gap-3"
+								} ${
 									isActive
-										? "bg-(--surface-2) text-(--text)"
-										: "text-(--text) hover:bg-(--surface-2)"
+										? "bg-(--surface-2) font-semibold text-(--text)"
+										: "text-(--text2) hover:bg-(--surface-2)/70 hover:text-(--text)"
 								}`
 							}
 						>
-							<Icon size={20} className="mt-px shrink-0" />
+							<Icon size={20} className="shrink-0" />
 
-							<span className="leading-snug">{label}</span>
+							<span
+								className={`leading-snug ${collapsed ? "lg:sr-only" : ""}`}
+							>
+								{label}
+							</span>
 						</NavLink>
 					))}
 				</nav>
 
-				{/* User Profile */}
-				<div className="mx-5 flex items-center gap-3 border-t border-(--border) py-5">
-					<AvatarPlaceholder size="md" />
-
-					<div className="min-w-0 flex-1">
-						<p className="truncate text-xs font-semibold text-(--text)">
-							{currentAdmin.name}
-						</p>
-
-						<p className="truncate text-xs text-(--text2)">
-							{currentAdmin.email}
-						</p>
-					</div>
-
-					<button
-						type="button"
-						aria-label="Account menu"
-						className="rounded p-1 text-(--text) transition-colors hover:bg-(--surface-2)"
-					>
-						<MoreIcon size={18} />
-					</button>
+				{/* User Account Menu */}
+				<div className="border-t border-(--border) p-3">
+					<UserMenu
+						collapsed={collapsed}
+						placement="top"
+						onNavigate={onClose}
+					/>
 				</div>
 			</aside>
 		</>

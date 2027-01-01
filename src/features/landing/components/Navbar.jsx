@@ -3,11 +3,10 @@ import { Link } from "react-router-dom";
 
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
-import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
-import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 
-import Logo from "../../../assets/img/Logo.png";
-import { brand, navItems, routes } from "../data/landingData";
+import BrandLogo from "../../../components/common/BrandLogo";
+import ThemeToggle from "../../../components/common/ThemeToggle";
+import { navItems, routes } from "../data/landingData";
 
 const focusRing =
 	"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primary)";
@@ -16,27 +15,10 @@ const secondaryButton = `inline-flex min-h-10 items-center justify-center rounde
 
 const primaryButton = `inline-flex min-h-10 items-center justify-center rounded-lg bg-(--primary) px-4 text-sm font-semibold text-(--surface) transition-colors hover:bg-(--primary-hover) ${focusRing}`;
 
-const themeButton = `inline-flex h-10 w-10 items-center justify-center rounded-lg border border-(--border) bg-(--surface) text-(--text) transition-colors hover:bg-(--surface-2) ${focusRing}`;
-
 export default function Navbar() {
 	const [isOpen, setIsOpen] = useState(false);
 
-	const [isDark, setIsDark] = useState(
-		() => localStorage.getItem("persona-theme") === "dark",
-	);
-
 	const closeMenu = () => setIsOpen(false);
-
-	// Apply theme and save preference
-	useEffect(() => {
-		document.documentElement.classList.toggle("dark", isDark);
-
-		localStorage.setItem("persona-theme", isDark ? "dark" : "light");
-	}, [isDark]);
-
-	const toggleTheme = () => {
-		setIsDark((prev) => !prev);
-	};
 
 	// Close mobile menu with Escape
 	useEffect(() => {
@@ -63,17 +45,9 @@ export default function Navbar() {
 				<a
 					href="#home"
 					onClick={closeMenu}
-					className={`flex items-center gap-2.5 rounded-lg ${focusRing}`}
+					className={`inline-flex items-center rounded-xl ${focusRing}`}
 				>
-					<img
-						src={Logo}
-						alt=""
-						className="flex h-9 w-9 items-center justify-center rounded-xl bg-(--bg) text-(--surface)"
-					/>
-
-					<span className="text-lg font-semibold tracking-tight text-(--text)">
-						{brand.name}
-					</span>
+					<BrandLogo size="md" />
 				</a>
 
 				{/* Desktop Navigation */}
@@ -93,15 +67,7 @@ export default function Navbar() {
 				{/* Desktop Actions */}
 				<div className="hidden items-center gap-3 md:flex">
 					{/* Theme Toggle */}
-					<button
-						type="button"
-						onClick={toggleTheme}
-						aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-						title={isDark ? "Light Mode" : "Dark Mode"}
-						className={themeButton}
-					>
-						{isDark ? <LightModeOutlinedIcon /> : <DarkModeOutlinedIcon />}
-					</button>
+					<ThemeToggle variant="icon" />
 
 					<Link to={routes.signIn} className={secondaryButton}>
 						Sign In
@@ -115,15 +81,7 @@ export default function Navbar() {
 				{/* Mobile Actions */}
 				<div className="flex items-center gap-2 md:hidden">
 					{/* Theme Toggle */}
-					<button
-						type="button"
-						onClick={toggleTheme}
-						aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-						title={isDark ? "Light Mode" : "Dark Mode"}
-						className={themeButton}
-					>
-						{isDark ? <LightModeOutlinedIcon /> : <DarkModeOutlinedIcon />}
-					</button>
+					<ThemeToggle variant="icon" />
 
 					{/* Mobile Menu Toggle */}
 					<button
